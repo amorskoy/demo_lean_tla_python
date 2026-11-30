@@ -1,0 +1,19 @@
+name: TLA+ Model Checker CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tlc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Run TLC model checker on MCSystem.tla
+        run: ./scripts/run_tla.sh
