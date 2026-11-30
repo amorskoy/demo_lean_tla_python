@@ -1,0 +1,2 @@
+# This demo uses only the Python 3 standard library at runtime.
+# No third-party packages are required.
