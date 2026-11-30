@@ -32,12 +32,7 @@ In the live demo screenshot above (`./scripts/run_demo.sh`), you can see three v
 
 TLA+ and Lean 4 solve different parts of the correctness problem:
 
-| Dimension | TLA+ (`tla/MCSystem.tla`) | Lean 4 (`lean/LeanTlaDemo/*.lean`) |
-|---|---|---|
-| **Focus** | Concurrent interleavings, state transitions, and time | Universal algebraic & algorithmic properties for *all* inputs |
-| **Strength** | Catches race conditions, deadlocks, and liveness bugs | Proves exact logic (no state-space limit) |
-| **What it proves here** | `ClientIsolation`, `PerClientFIFO`, `EventualDelivery`, `NonBlockingClients` | `retries_bounded`, `pick_other_ne`, `route_isolation`, `dequeue_fifo` |
-| **How Python is checked** | **Live traces:** Python logs NDJSON events, and TLC replays them against `MCSystem.tla` | **Static / oracle checks:** Python's retry and server-picking logic is compared against a compiled Lean 4 CLI oracle |
+![Check areas for TLA+ and Lean 4](../src/check_areas.jpg)
 
 ### Illustration: TLA+ vs. Lean 4 Specs
 
