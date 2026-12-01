@@ -1,10 +1,9 @@
 name: Lean Action CI
 
 on:
-  push:
   pull_request:
-  workflow_dispatch:
-
+    branches:
+      - main
 jobs:
   build:
     runs-on: ubuntu-latest
